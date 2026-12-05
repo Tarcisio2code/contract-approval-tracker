@@ -2,14 +2,8 @@
 
 A small Power Automate Desktop + Power BI prototype that records contract review decisions and summarizes them in a report. Built as a hands-on exercise in approval workflows, input validation and reporting, using fictional data only.
 
-```mermaid
-flowchart LR
-    A["Contract title"] --> B{"Approve?"}
-    B -->|"Yes = Approved<br/>No = Rejected"| C["Reviewer"]
-    C --> D["Comment"]
-    D -->|"+ timestamp"| E[("approval_log.txt")]
-    E -.->|Refresh| F["Power BI report"]
-```
+## Workflow
+![workflow](docs/images/workflow.png)
 
 ## What it does
 
