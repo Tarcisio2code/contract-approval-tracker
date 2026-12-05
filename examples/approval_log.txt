@@ -1,0 +1,14 @@
+2026-12-01 09:15:00 | NDA - North River | Approved | Morgan Lee | Ready for signature.
+2026-12-01 10:40:00 | Supplier Agreement - Cedar Works | Rejected | Jordan Patel | Add a termination clause.
+2026-12-01 14:20:00 | Service Agreement - Harbor Analytics | Approved | Avery Chen | Service scope and fees confirmed.
+2026-12-02 08:55:00 | NDA - Pine Street Labs | Approved | Jordan Patel | Confidentiality period confirmed.
+2026-12-02 10:25:00 | Software License - Blue Finch | Rejected | Morgan Lee | Clarify the number of licensed users.
+2026-12-02 11:50:00 | Consulting Agreement - Maple Advisory | Approved | Avery Chen | Deliverables and milestones confirmed.
+2026-12-02 15:10:00 | Maintenance Agreement - Silver Oak | Approved | Jordan Patel | Support hours and escalation terms confirmed.
+2026-12-03 09:00:00 | Data Processing Addendum - Meadow Systems | Rejected | Avery Chen | Add the subprocessor list.
+2026-12-03 10:30:00 | NDA - Amber Studio | Approved | Morgan Lee | Both parties' details verified.
+2026-12-03 13:15:00 | Purchase Agreement - Elm Supplies | Approved | Jordan Patel | Delivery schedule confirmed.
+2026-12-03 15:05:00 | Order Form - Summit Software | Approved | Avery Chen | Pricing matches the approved quote.
+2026-12-04 09:20:00 | Renewal Agreement - Willow Networks | Rejected | Morgan Lee | Revise the automatic renewal notice period.
+2026-12-04 10:45:00 | Supplier Agreement - Cedar Works v2 | Approved | Jordan Patel | Termination clause added and reviewed.
+2026-12-04 11:35:00 | Support Agreement - Brookfield IT | Approved | Avery Chen | Response times confirmed.
