@@ -1,0 +1,40 @@
+LABEL start
+Display.InputDialog Title: $'''Contract Approval Tracker''' Message: $'''Enter the sample contract name:''' InputType: Display.InputType.SingleLine IsTopMost: False UserInput=> ContractTitle ButtonPressed=> ButtonPressed
+IF ButtonPressed = $'''Cancel''' THEN
+    GOTO 'end'
+ELSE IF IsEmpty(ContractTitle) THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Invalid Title''' Message: $'''The title is empty.''' Icon: Display.Icon.ErrorIcon Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: False ButtonPressed=> ErrorEmpty
+    GOTO start
+END
+Display.ShowMessageDialog.ShowMessage Title: $'''Contract review''' Message: $'''Do you want to approve this contract?
+%ContractTitle%''' Icon: Display.Icon.None Buttons: Display.Buttons.YesNoCancel DefaultButton: Display.DefaultButton.Button1 IsTopMost: False ButtonPressed=> DecisionButton
+IF DecisionButton = $'''Yes''' THEN
+    SET DecisionStatus TO $'''Approved'''
+ELSE IF DecisionButton = $'''No''' THEN
+    SET DecisionStatus TO $'''Rejected'''
+ELSE
+    GOTO 'end'
+END
+LABEL reviewer
+Display.InputDialog Title: $'''Reviewer''' Message: $'''Enter the reviewer\'s name:''' InputType: Display.InputType.SingleLine IsTopMost: False UserInput=> ReviewerName ButtonPressed=> ReviewerButton
+IF ReviewerButton = $'''Cancel''' THEN
+    GOTO 'end'
+ELSE IF IsEmpty(ReviewerName) THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Invalid name''' Message: $'''The name is empty.''' Icon: Display.Icon.ErrorIcon Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: False ButtonPressed=> ErrorEmpty
+    GOTO reviewer
+END
+SET DecisionComment TO $'''%''%'''
+LABEL comment
+Display.InputDialog Title: $'''Decision comment''' Message: $'''Decision: %DecisionStatus%''' DefaultValue: DecisionComment InputType: Display.InputType.SingleLine IsTopMost: False UserInput=> DecisionComment ButtonPressed=> CommentButton
+IF CommentButton = $'''Cancel''' THEN
+    GOTO 'end'
+ELSE IF (IsEmpty(DecisionComment) OR Contains(DecisionComment, $'''|''', False)) = True THEN
+    Display.ShowMessageDialog.ShowMessage Title: $'''Invalid comment''' Message: $'''The comment is empty or contains an invalid character''' Icon: Display.Icon.ErrorIcon Buttons: Display.Buttons.OK DefaultButton: Display.DefaultButton.Button1 IsTopMost: False ButtonPressed=> ErrorEmpty
+    GOTO comment
+END
+DateTime.GetCurrentDateTime.Local DateTimeFormat: DateTime.DateTimeFormat.DateAndTime CurrentDateTime=> CurrentDateTime
+Text.ConvertDateTimeToText.FromCustomDateTime DateTime: CurrentDateTime CustomFormat: $'''yyyy-MM-dd HH:mm:ss''' Result=> DecisionTimestamp
+Folder.GetSpecialFolder SpecialFolder: Folder.SpecialFolder.Personal SpecialFolderPath=> SpecialFolderPath
+File.WriteText File: $'''%SpecialFolderPath.FullName%\\approval_log.txt''' TextToWrite: $'''%DecisionTimestamp% | %ContractTitle% | %DecisionStatus% | %ReviewerName% | %DecisionComment%''' AppendNewLine: True IfFileExists: File.IfFileExists.Append Encoding: File.FileEncoding.Unicode
+LABEL 'end'
+EXIT Code: 0
